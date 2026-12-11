@@ -98,6 +98,64 @@
   }
 }
 
+// Forms
+.swd-form-page {
+  max-width: 640px;
+}
+
+.swd-form-page__intro {
+  color: $swd-color-text-muted;
+  margin-bottom: 30px;
+}
+
+.swd-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left;
+}
+
+.swd-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: $swd-color-primary;
+  }
+
+  input,
+  select,
+  textarea {
+    padding: 12px;
+    background-color: $swd-color-bg;
+    border: 1px solid #333;
+    color: $swd-color-text;
+    font-family: $swd-font-body;
+    resize: vertical;
+
+    &:focus {
+      outline: none;
+      border-color: $swd-color-primary;
+    }
+  }
+}
+
+.swd-form__error {
+  font-size: 0.8rem;
+  color: #f87171;
+}
+
+.swd-form__feedback {
+  font-size: 0.9rem;
+
+  &--error { color: #f87171; }
+  &--success { color: #4ade80; }
+}
+
 // Responsive
 @media (max-width: 992px) {
   .swd-hero__title {

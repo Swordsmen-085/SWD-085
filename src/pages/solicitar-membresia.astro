@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MembershipForm from '../components/MembershipForm';
+---
+<Layout>
+  <main class="swd-page">
+    <section class="swd-container swd-form-page">
+      <h1 class="swd-title">Solicitud de <span class="swd-title--gold">Membresía</span></h1>
+      <p class="swd-form-page__intro">
+        Completa el formulario para unirte al escuadrón.
+      </p>
+      <MembershipForm client:load />
+    </section>
+  </main>
+</Layout>
