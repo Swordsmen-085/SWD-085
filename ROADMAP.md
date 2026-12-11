@@ -24,10 +24,10 @@ Roadmap for the Swordsmen Virtual Squadron web portal (MVP).
 - [ ] Backend API (documents endpoints)
 
 ## Phase 4 — Forms & Submissions [REQ-004, #7]
-- [ ] Membership application form (#26)
-- [ ] Event registration form (#27)
-- [ ] Client-side validation (#28)
-- [ ] Success/error feedback (#29)
+- [x] Membership application form (#26)
+- [x] Event registration form (#27)
+- [x] Client-side validation (#28)
+- [x] Success/error feedback (#29)
 - [ ] Backend API (forms endpoints)
 
 ## Phase 5 — Admin Panel & Authentication [REQ-005, #8]
