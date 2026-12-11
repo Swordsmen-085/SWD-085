@@ -12,9 +12,9 @@ Roadmap for the Swordsmen Virtual Squadron web portal (MVP).
 - [ ] Discord invite button (#39)
 
 ## Phase 2 — News & Events [REQ-002, #46]
-- [ ] News card component (#11)
-- [ ] Event card component with countdown (#18)
-- [ ] Past Events archive page (#19)
+- [x] News card component (#11)
+- [x] Event card component with countdown (#18)
+- [x] Past Events archive page (#19)
 - [ ] Backend API (news/events endpoints)
 
 ## Phase 3 — Documentation Library [REQ-003, #6]
