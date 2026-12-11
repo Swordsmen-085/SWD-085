@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import NewsCard from '../components/NewsCard';
+
+const news = [
+  {
+    id: '1',
+    title: 'Apertura de reclutamiento 2026',
+    summary: 'El escuadrón abre plazas para pilotos de combate, alas rotatorias y aviación civil.',
+    publishedAt: '2026-01-15T10:00:00Z',
+  },
+  {
+    id: '2',
+    title: 'Ejercicio conjunto VFA-32',
+    summary: 'Entrenamiento táctico en DCS World con briefing y debriefing completo.',
+    publishedAt: '2026-02-02T18:00:00Z',
+  },
+];
+---
+<Layout>
+  <main class="swd-page">
+    <section class="swd-container">
+      <h1 class="swd-title">Noticias</h1>
+      <div class="swd-news-grid">
+        {news.map((n) => (
+          <NewsCard title={n.title} summary={n.summary} publishedAt={n.publishedAt} />
+        ))}
+      </div>
+    </section>
+  </main>
+</Layout>

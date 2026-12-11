@@ -11,7 +11,10 @@ export interface EventItem {
   description: string;
   startsAt: string;
   endsAt: string;
+  timezone?: string;
   location?: string;
+  requirements?: string[];
+  organizer?: string;
 }
 
 export interface ApplicationPayload {
