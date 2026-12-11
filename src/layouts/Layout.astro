@@ -96,7 +96,7 @@ const groups = [
     </style>
   </head>
   <body>
-    <Menu client:visible groups={groups} />
+    <Menu client:visible groups={groups} base={base} />
     <slot />
   </body>
 </html>

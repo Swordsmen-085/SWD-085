@@ -14,6 +14,7 @@ interface MenuProps {
   groups?: MenuGroup[];
   links?: MenuLink[];
   socials?: MenuLink[];
+  base?: string;
 }
 
 const DEFAULT_LINKS: MenuLink[] = [
@@ -38,7 +39,16 @@ const Menu: React.FC<MenuProps> = ({
   groups,
   links,
   socials = DEFAULT_SOCIALS,
+  base,
 }) => {
+  const resolvedBase =
+    base ||
+    (typeof import.meta !== 'undefined' && (import.meta as any).env?.BASE_URL) ||
+    '/';
+  const normalizedBase = resolvedBase.endsWith('/')
+    ? resolvedBase
+    : resolvedBase + '/';
+
   const resolvedGroups: MenuGroup[] =
     groups && groups.length > 0
       ? groups
@@ -63,9 +73,13 @@ const Menu: React.FC<MenuProps> = ({
   return (
     <>
       <header className="swd-header" role="banner">
-        <div className="swd-header__logo-placeholder" aria-hidden="true">
+        <a
+          href={normalizedBase}
+          className="swd-header__logo-placeholder"
+          aria-label="Página principal"
+        >
           SWD-085
-        </div>
+        </a>
         <button
           type="button"
           className={`swd-menu-btn${open ? ' swd-menu-btn--active' : ''}`}
