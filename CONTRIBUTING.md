@@ -8,16 +8,27 @@ First off, thank you for considering contributing to the Swordsmen Virtual Squad
 - **No toxicity or elitism.** We value humility and continuous learning.
 
 ## 🛡️ Branch Protection & Workflow
-**The `main` branch is protected.** Direct pushes to `main` are strictly forbidden. 
+**Git architecture: `master` / `dev`.**
+
+- `master` is the production branch (deploys to GitHub Pages). Direct pushes are prohibited.
+- `dev` is the integration branch. All feature work merges here first.
+- Direct pushes to `master` and `dev` are strictly forbidden.
+- Automatic merges without authorization are prohibited.
+- Do not overwrite human-made changes. Do not delete code without verifying dependencies.
 
 All work must follow this Pull Request (PR) workflow:
 1. **Pick an Issue:** Go to the "Issues" tab and assign yourself a task that matches your skills.
-2. **Create a Branch:** Create a new branch from `main` using our naming convention (see below).
-3. **Develop:** Write your code, commit your changes using standard conventions.
+2. **Create a Branch:** Create a new branch from `dev` using our naming convention (see below).
+3. **Develop:** Write your code, commit your changes using atomic commits and conventional commits.
 4. **Push:** Push your branch to GitHub.
-5. **Open a PR:** Create a Pull Request against `main`. 
-6. **Review:** A project leader (Cami) or a designated reviewer must approve your PR.
-7. **Merge:** Once approved and tests pass, the PR will be merged.
+5. **Open a PR:** Create a Pull Request against `dev`.
+6. **Review:** At least one project admin (code owner) must approve your PR. See `CODEOWNERS`.
+7. **Merge:** Once approved and tests pass, the PR will be merged into `dev`.
+8. **Release:** `dev` is merged into `master` for production releases.
+
+### Testing
+- Mandatory TDD. Unit, integration, and E2E tests where appropriate.
+- Regression testing before finalizing. Do not falsify test results.
 
 ## 🌿 Git Conventions (Global Standards)
 
