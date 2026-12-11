@@ -31,8 +31,8 @@ Roadmap for the Swordsmen Virtual Squadron web portal (MVP).
 - [ ] Backend API (forms endpoints)
 
 ## Phase 5 — Admin Panel & Authentication [REQ-005, #8]
-- [ ] Login page (#34)
-- [ ] Dashboard (tables) (#38)
+- [x] Login page (#34)
+- [x] Dashboard (tables) (#38)
 - [ ] Backend API (auth, CRUD, roles)
 
 ## Phase 6 — Discord Integration [REQ-006, #9]

@@ -1,0 +1,79 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const news = [
+  { id: '1', title: 'Apertura de reclutamiento 2026', status: 'Publicado', date: '2026-01-15' },
+  { id: '2', title: 'Ejercicio conjunto VFA-32', status: 'Borrador', date: '2026-02-02' },
+];
+
+const events = [
+  { id: '1', title: 'Operación Swordsmen Strike', date: '2026-03-10', attendees: 12 },
+];
+
+const applications = [
+  { id: '1', name: 'Piloto Alpha', email: 'alpha@example.com', role: 'Combate', status: 'Pendiente' },
+  { id: '2', name: 'Piloto Bravo', email: 'bravo@example.com', role: 'Helicópteros', status: 'Aprobado' },
+];
+---
+<Layout>
+  <main class="swd-page">
+    <section class="swd-container">
+      <h1 class="swd-title">Dashboard</h1>
+
+      <h2 class="swd-dashboard__heading">Noticias</h2>
+      <div class="swd-table-wrap">
+        <table class="swd-table">
+          <thead>
+            <tr><th>Título</th><th>Estado</th><th>Fecha</th></tr>
+          </thead>
+          <tbody>
+            {news.map((n) => (
+              <tr>
+                <td>{n.title}</td>
+                <td>{n.status}</td>
+                <td>{n.date}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="swd-dashboard__heading">Eventos</h2>
+      <div class="swd-table-wrap">
+        <table class="swd-table">
+          <thead>
+            <tr><th>Título</th><th>Fecha</th><th>Inscritos</th></tr>
+          </thead>
+          <tbody>
+            {events.map((e) => (
+              <tr>
+                <td>{e.title}</td>
+                <td>{e.date}</td>
+                <td>{e.attendees}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="swd-dashboard__heading">Solicitudes</h2>
+      <div class="swd-table-wrap">
+        <table class="swd-table">
+          <thead>
+            <tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th></tr>
+          </thead>
+          <tbody>
+            {applications.map((a) => (
+              <tr>
+                <td>{a.name}</td>
+                <td>{a.email}</td>
+                <td>{a.role}</td>
+                <td>{a.status}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</Layout>

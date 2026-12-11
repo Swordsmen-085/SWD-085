@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import LoginForm from '../components/LoginForm';
+---
+<Layout>
+  <main class="swd-page swd-page--center">
+    <section class="swd-container swd-login">
+      <h1 class="swd-title">Acceso <span class="swd-title--gold">Administrador</span></h1>
+      <p class="swd-login__intro">
+        Panel editorial del escuadrón. Solo personal autorizado.
+      </p>
+      <LoginForm client:load />
+    </section>
+  </main>
+</Layout>

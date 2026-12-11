@@ -304,6 +304,97 @@
   }
 }
 
+// Login & Dashboard
+.swd-page--center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.swd-login {
+  max-width: 420px;
+  text-align: center;
+}
+
+.swd-login__intro {
+  color: $swd-color-text-muted;
+  margin-bottom: 30px;
+}
+
+.swd-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left;
+}
+
+.swd-login-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: $swd-color-primary;
+  }
+
+  input {
+    padding: 12px;
+    background-color: $swd-color-bg;
+    border: 1px solid #333;
+    color: $swd-color-text;
+    font-family: $swd-font-body;
+
+    &:focus {
+      outline: none;
+      border-color: $swd-color-primary;
+    }
+  }
+}
+
+.swd-login-form__message {
+  font-size: 0.9rem;
+
+  &--error { color: #f87171; }
+  &--success { color: #4ade80; }
+}
+
+.swd-dashboard__heading {
+  font-family: $swd-font-heading;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  color: $swd-color-primary;
+  margin: 40px 0 15px;
+}
+
+.swd-table-wrap {
+  overflow-x: auto;
+}
+
+.swd-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th, td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #222;
+    text-align: left;
+  }
+
+  th {
+    font-family: $swd-font-heading;
+    text-transform: uppercase;
+    color: $swd-color-primary;
+    font-size: 0.9rem;
+  }
+
+  tbody tr:hover {
+    background-color: $swd-color-surface;
+  }
+}
+
 // Responsive (mobile-first)
 @media (min-width: 768px) {
   .swd-hero__title {
