@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import EventCard from '../components/EventCard';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : import.meta.env.BASE_URL + '/';
+
+const events = [
+  {
+    id: '1',
+    title: 'Operación Swordsmen Strike',
+    description: 'Misión de superioridad aérea y ataque al suelo en DCS World.',
+    startsAt: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString(),
+    endsAt: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000 + 2 * 60 * 60 * 1000).toISOString(),
+    timezone: 'UTC',
+    location: 'DCS World - Servidor SWD-085',
+    requirements: ['DCS World actualizado', 'Módulo F/A-18C o similar', 'Teamspeak/Discord'],
+    organizer: 'SWD-085 Command',
+  },
+];
+---
+<Layout>
+  <main class="swd-page">
+    <section class="swd-container">
+      <h1 class="swd-title">Eventos</h1>
+      <div class="swd-events-grid">
+        {events.map((e) => (
+          <EventCard
+            title={e.title}
+            description={e.description}
+            startsAt={e.startsAt}
+            endsAt={e.endsAt}
+            timezone={e.timezone}
+            location={e.location}
+            requirements={e.requirements}
+            organizer={e.organizer}
+            client:visible
+          />
+        ))}
+      </div>
+      <p class="swd-page__link">
+        <a href={`${base}eventos/pasados`}>Ver eventos pasados →</a>
+      </p>
+    </section>
+  </main>
+</Layout>

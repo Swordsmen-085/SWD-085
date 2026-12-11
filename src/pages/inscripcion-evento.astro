@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import EventRegistrationForm from '../components/EventRegistrationForm';
+---
+<Layout>
+  <main class="swd-page">
+    <section class="swd-container swd-form-page">
+      <h1 class="swd-title">Inscripción a <span class="swd-title--gold">Evento</span></h1>
+      <p class="swd-form-page__intro">
+        Regístrate para participar en nuestras operaciones.
+      </p>
+      <EventRegistrationForm client:load />
+    </section>
+  </main>
+</Layout>
