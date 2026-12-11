@@ -7,6 +7,26 @@
   text-align: center;
 }
 
+.swd-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 24px;
+  margin: 24px 0;
+}
+
+.swd-footer__links a {
+  color: $swd-color-text-muted;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: $swd-transition;
+}
+
+.swd-footer__links a:hover {
+  color: $swd-color-primary;
+}
+
 .swd-footer__text {
   color: #555;
   font-size: 0.9rem;

@@ -5,9 +5,16 @@ export interface MenuLink {
   href: string;
 }
 
+export interface MenuGroup {
+  title: string;
+  links: MenuLink[];
+}
+
 interface MenuProps {
+  groups?: MenuGroup[];
   links?: MenuLink[];
   socials?: MenuLink[];
+  base?: string;
 }
 
 const DEFAULT_LINKS: MenuLink[] = [
@@ -18,6 +25,10 @@ const DEFAULT_LINKS: MenuLink[] = [
   { label: 'Únete', href: '#unete' },
 ];
 
+const DEFAULT_GROUPS: MenuGroup[] = [
+  { title: 'Navegación', links: DEFAULT_LINKS },
+];
+
 const DEFAULT_SOCIALS: MenuLink[] = [
   { label: 'DISCORD', href: '#' },
   { label: 'YOUTUBE', href: '#' },
@@ -25,9 +36,26 @@ const DEFAULT_SOCIALS: MenuLink[] = [
 ];
 
 const Menu: React.FC<MenuProps> = ({
-  links = DEFAULT_LINKS,
+  groups,
+  links,
   socials = DEFAULT_SOCIALS,
+  base,
 }) => {
+  const resolvedBase =
+    base ||
+    (typeof import.meta !== 'undefined' && (import.meta as any).env?.BASE_URL) ||
+    '/';
+  const normalizedBase = resolvedBase.endsWith('/')
+    ? resolvedBase
+    : resolvedBase + '/';
+
+  const resolvedGroups: MenuGroup[] =
+    groups && groups.length > 0
+      ? groups
+      : links && links.length > 0
+      ? [{ title: 'Menú', links }]
+      : DEFAULT_GROUPS;
+
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -45,9 +73,13 @@ const Menu: React.FC<MenuProps> = ({
   return (
     <>
       <header className="swd-header" role="banner">
-        <div className="swd-header__logo-placeholder" aria-hidden="true">
+        <a
+          href={normalizedBase}
+          className="swd-header__logo-placeholder"
+          aria-label="Página principal"
+        >
           SWD-085
-        </div>
+        </a>
         <button
           type="button"
           className={`swd-menu-btn${open ? ' swd-menu-btn--active' : ''}`}
@@ -70,29 +102,38 @@ const Menu: React.FC<MenuProps> = ({
         aria-label="Menú principal"
         role="navigation"
       >
-        <ul className="swd-overlay__nav">
-          {links.map((link, index) => (
-            <li key={index}>
+        <div className="swd-overlay__content">
+          <div className="swd-overlay__groups">
+            {resolvedGroups.map((group, gi) => (
+              <div className="swd-overlay__group" key={gi}>
+                <h3 className="swd-overlay__group-title">{group.title}</h3>
+                <ul className="swd-overlay__group-links">
+                  {group.links.map((link, li) => (
+                    <li key={li}>
+                      <a
+                        href={link.href}
+                        className="swd-overlay__link"
+                        onClick={close}
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div className="swd-overlay__socials">
+            {socials.map((link, index) => (
               <a
+                key={index}
                 href={link.href}
-                className="swd-overlay__link"
-                onClick={() => setOpen(false)}
+                className="swd-overlay__social-link"
               >
                 {link.label}
               </a>
-            </li>
-          ))}
-        </ul>
-        <div className="swd-overlay__socials">
-          {socials.map((link, index) => (
-            <a
-              key={index}
-              href={link.href}
-              className="swd-overlay__social-link"
-            >
-              {link.label}
-            </a>
-          ))}
+            ))}
+          </div>
         </div>
       </nav>
     </>
