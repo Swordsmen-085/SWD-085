@@ -1,6 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : import.meta.env.BASE_URL + '/';
 ---
 <Layout>
   <main>
@@ -8,7 +11,7 @@ import Layout from '../layouts/Layout.astro';
     <section class="swd-hero" id="inicio">
       <div class="swd-hero__bg">
         <img
-          src="/img-1.jpg"
+          src={`${base}img-1.jpg`}
           alt="Avión de combate en DCS World"
           class="swd-hero__img"
         />
@@ -36,7 +39,7 @@ import Layout from '../layouts/Layout.astro';
     <section class="swd-split" id="nosotros">
       <div class="swd-split__image">
         <img
-          src="/img-2.png"
+          src={`${base}img-2.png`}
           alt="Pilotos de Swordsmen en formación"
         />
       </div>
@@ -75,7 +78,7 @@ import Layout from '../layouts/Layout.astro';
         <div class="swd-gallery__grid">
           <div class="swd-gallery__item">
             <img
-              src="/img-3.png"
+              src={`${base}img-3.png`}
               alt="Operaciones de combate en DCS"
               class="swd-gallery__img"
             />
@@ -87,7 +90,7 @@ import Layout from '../layouts/Layout.astro';
 
           <div class="swd-gallery__item">
             <img
-              src="/img-4.jpg"
+              src={`${base}img-4.jpg`}
               alt="Helicópteros en operación"
               class="swd-gallery__img"
             />
@@ -98,7 +101,7 @@ import Layout from '../layouts/Layout.astro';
 
           <div class="swd-gallery__item">
             <img
-              src="/img-5.jpg"
+              src={`${base}img-5.jpg`}
               alt="Aviación civil"
               class="swd-gallery__img"
             />
