@@ -3,13 +3,13 @@
 Roadmap for the Swordsmen Virtual Squadron web portal (MVP).
 
 ## Phase 1 — Public Portal (Landing Page & Identity) [REQ-001, #4]
-- [ ] Hero section (#12)
-- [ ] Fullscreen overlay menu (#13)
-- [ ] About Us section (#14)
-- [ ] Values section (#15)
-- [ ] Social media links (#16)
+- [x] Hero section (#12)
+- [x] Fullscreen overlay menu (#13)
+- [x] About Us section (#14)
+- [x] Values section (#15)
+- [x] Social media links (#16)
 - [x] Responsive (mobile-first) (#17)
-- [ ] Discord invite button (#39)
+- [x] Discord invite button (#39)
 
 ## Phase 2 — News & Events [REQ-002, #46]
 - [ ] News card component (#11)
