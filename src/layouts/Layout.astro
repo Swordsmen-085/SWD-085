@@ -12,18 +12,33 @@ const url = Astro.url.href;
 const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : import.meta.env.BASE_URL + '/';
-const links = [
-  { label: 'Inicio', href: '#inicio' },
-  { label: 'Nosotros', href: '#nosotros' },
-  { label: 'El Escuadrón', href: '#escuadron' },
-  { label: 'Operaciones', href: '#operaciones' },
-  { label: 'Únete', href: '#unete' },
-  { label: 'Noticias', href: `${base}noticias` },
-  { label: 'Eventos', href: `${base}eventos` },
-  { label: 'Solicitar Membresía', href: `${base}solicitar-membresia` },
-  { label: 'Inscripción Evento', href: `${base}inscripcion-evento` },
-  { label: 'Login', href: `${base}login` },
-  { label: 'Dashboard', href: `${base}dashboard` },
+const groups = [
+  {
+    title: 'Navegación',
+    links: [
+      { label: 'Inicio', href: '#inicio' },
+      { label: 'Nosotros', href: '#nosotros' },
+      { label: 'El Escuadrón', href: '#escuadron' },
+      { label: 'Operaciones', href: '#operaciones' },
+      { label: 'Únete', href: '#unete' },
+    ],
+  },
+  {
+    title: 'Comunidad',
+    links: [
+      { label: 'Noticias', href: `${base}noticias` },
+      { label: 'Eventos', href: `${base}eventos` },
+      { label: 'Solicitar Membresía', href: `${base}solicitar-membresia` },
+      { label: 'Inscripción a Evento', href: `${base}inscripcion-evento` },
+    ],
+  },
+  {
+    title: 'Cuenta',
+    links: [
+      { label: 'Login', href: `${base}login` },
+      { label: 'Dashboard', href: `${base}dashboard` },
+    ],
+  },
 ];
 ---
 
@@ -81,7 +96,7 @@ const links = [
     </style>
   </head>
   <body>
-    <Menu client:visible links={links} />
+    <Menu client:visible groups={groups} />
     <slot />
   </body>
 </html>
