@@ -98,6 +98,77 @@
   }
 }
 
+// Values section
+.swd-values {
+  padding: 100px 0;
+  background-color: $swd-color-surface;
+  text-align: center;
+}
+
+.swd-values__intro {
+  color: $swd-color-text-muted;
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin: 0 auto 60px;
+}
+
+.swd-values__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.swd-value-card {
+  background-color: $swd-color-bg;
+  border: 1px solid #222;
+  padding: 40px 30px;
+  text-align: left;
+  transition: $swd-transition;
+
+  &:hover {
+    border-color: $swd-color-primary;
+    transform: translateY(-4px);
+  }
+}
+
+.swd-value-card__title {
+  font-family: $swd-font-heading;
+  font-size: 2rem;
+  text-transform: uppercase;
+  color: $swd-color-primary;
+  margin-bottom: 15px;
+}
+
+.swd-value-card__desc {
+  color: $swd-color-text-muted;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+// Footer socials
+.swd-footer__socials {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 30px 0;
+  font-family: $swd-font-body;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+}
+
+.swd-footer__social-link {
+  color: $swd-color-text-muted;
+  transition: $swd-transition;
+
+  &:hover {
+    color: $swd-color-primary;
+  }
+}
+
+.swd-footer__cta {
+  margin: 20px 0 40px;
+}
+
 // Forms
 .swd-form-page {
   max-width: 640px;
@@ -156,6 +227,7 @@
   &--success { color: #4ade80; }
 }
 
+
 // Responsive
 @media (max-width: 992px) {
   .swd-hero__title {
@@ -170,6 +242,9 @@
   .swd-gallery__grid {
     grid-template-columns: 1fr;
     grid-template-rows: auto;
+  }
+  .swd-values__grid {
+    grid-template-columns: 1fr;
   }
   .swd-gallery__item:nth-child(1),
   .swd-gallery__item:nth-child(2),
