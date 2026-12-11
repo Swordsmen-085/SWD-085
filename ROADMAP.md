@@ -8,7 +8,7 @@ Roadmap for the Swordsmen Virtual Squadron web portal (MVP).
 - [ ] About Us section (#14)
 - [ ] Values section (#15)
 - [ ] Social media links (#16)
-- [ ] Responsive (mobile-first) (#17)
+- [x] Responsive (mobile-first) (#17)
 - [ ] Discord invite button (#39)
 
 ## Phase 2 — News & Events [REQ-002, #46]
